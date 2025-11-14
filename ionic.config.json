@@ -1,0 +1,7 @@
+{
+  "name": "objetivosDiariosApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
