@@ -1,114 +1,155 @@
-# Objetivos Diarios – Cáscara de Navegación  
- Trabajo 2 – Unidad 3 | Taller de Dispositivos Móviles  
-Autor: Roberto Garrett  
-Institución: Uniacc  
-Año: 2025  
+📱 Objetivos Diarios App – Unidad 4 (Parte A)
 
----
+Aplicación móvil desarrollada en Ionic + Angular (Standalone Components)
+Autor: Roberto Garrett
 
-# Descripción general
+📘 Descripción
 
-Este proyecto corresponde al  Trabajo 2 – Parte B de la Unidad 3 del curso Taller de Dispositivos Móviles.  
-El objetivo principal es construir la cáscara de navegación de una aplicación móvil, tomando como base el diseño definido previamente en el Trabajo 1.
+Objetivos Diarios es una aplicación móvil que permite crear, administrar y visualizar metas personales dentro de una semana.
+Este repositorio corresponde al desarrollo de la Unidad 4 – Parte A, donde se implementa la primera parte de la funcionalidad real:
 
-La aplicación simulada se llama “Objetivos Diarios” y se enfoca en permitir al usuario gestionar metas dentro de una semana.
+Creación de objetivos con título, descripción y fecha.
 
-Este trabajo **NO incluye funcionalidad real**, solo **estructura, navegación y pantallas**.
+Almacenamiento local mediante localStorage.
 
----
+Visualización de un resumen semanal.
 
-# Objetivo del trabajo
+La versión anterior (Unidad 3) solo contenía la cáscara de navegación.
+Esta entrega agrega contenido, lógica y nuevos componentes del framework.
 
-- Implementar la cáscara navegable de una app usando **Ionic + Angular (Standalone Components)**.  
-- Construir las rutas principales.  
-- Crear las pantallas básicas sin contenido.  
-- Cumplir con el mapa de navegación del Trabajo 1.  
-- Entregar un proyecto ejecutable sin dependencias adicionales.
+🧩 Tecnologías utilizadas
 
----
+Ionic Framework 7+
 
-# Estructura de navegación implementada
+Angular 17 (Standalone Components)
 
-La aplicación contiene 3 pantallas, todas construidas con componentes standalone:
+TypeScript
 
-| Pantalla                | Ruta             | Descripción                                                                            |
-|------------------------- |------------------|--------------------------------------------------------------------------------|
-| HomePage           | `/`                 | Pantalla inicial con enlaces a las otras secciones.       |
-| EditarPage           |  `/editar`     | Espacio destinado para crear/editar objetivos.              |
-| ResumenPage    | `/resumen`| Sección destinada a mostrar un resumen semanal.     |
+HTML / SCSS
 
-#Flujo básico:
-Home → Editar
-Home → Resumen
-Editar → Home
-Resumen → Home
+LocalStorage (persistencia simple)
 
-# 📂 Estructura del proyecto
+Capacitor (generado automáticamente por Ionic)
 
+📂 Estructura del proyecto
 src/
 └── app/
-├── app.routes.ts
-└── pages/
-├── home/
-│ ├── home.page.ts
-│ └── home.page.html
-├── editar/
-│ ├── editar.page.ts
-│ └── editar.page.html
-└── resumen/
-├── resumen.page.ts
-└── resumen.page.html
+     ├── app.routes.ts
+     └── pages/
+          ├── home/
+          │    ├── home.page.ts
+          │    ├── home.page.html
+          │    └── home.page.scss
+          ├── crear-objetivo/
+          │    ├── crear-objetivo.page.ts
+          │    ├── crear-objetivo.page.html
+          │    └── crear-objetivo.page.scss
+          ├── editar/
+          │    ├── editar.page.ts
+          │    └── editar.page.html
+          └── resumen/
+               ├── resumen.page.ts
+               ├── resumen.page.html
+               └── resumen.page.scss
 
-# 🛠 Tecnologías utilizadas
+🚀 Instalación y ejecución
+1. Clonar repositorio
+git clone https://github.com/roberto7744/TU-REPO.git
+cd nombre-de-tu-proyecto
 
-- Ionic Framework 7+ 
-- Angular Standalone Components  
-- TypeScript  
-- HTML / SCSS  
-- Capacitor (generado automáticamente)
+2. Instalar dependencias
+npm install
 
-
-# 🚀 Instalación y ejecución
-# 1. Clonar el repositorio
-git clone https://github.com/roberto7744/Trabajo2RobertoGarrett.git
-cd TU-REPO
-
-
-# 📝 Consideraciones del desarrollo
-
-Durante la construcción de la cáscara de navegación se tomaron en cuenta las siguientes decisiones:
-
-- Se utilizó Angular con Standalone Components, ya que es la recomendación actual del framework y es la opción entregada por defecto por Ionic.
-- Se evitó agregar contenido funcional (como datos, formularios o listas), cumpliendo estrictamente la instrucción de construir solo la estructura base.
-- La navegación se implementó con rutas simples y botones directos para asegurar compatibilidad y evitar errores en la configuración inicial del router.
-- Se probó el proyecto constantemente con `ionic serve` para garantizar que no existieran fallos de compilación o navegación.
-
----
-
-# 🐞 Problemas enfrentados y cómo se solucionaron
-
-# 1. Duplicación de rutas generada automáticamente
-Al generar páginas con Ionic, el archivo `app.routes.ts` creó rutas duplicadas.
-- Solución: Se reescribió el archivo manualmente para dejar solo las rutas necesarias.
-
-# 2. Confusión entre NgModules y Standalone
-Algunas guías oficiales utilizan NgModules, pero el proyecto fue creado con componentes standalone.
-- Solución: Se importaron todos los componentes de Ionic directamente en el decorador del componente (`imports[]`).
-
-# 3. RouterLink no funcionaba correctamente al inicio
-Algunas configuraciones iniciales de Angular presentan problemas con rutas aún no generadas.
-- Solución: Se utilizó `window.location.href` para asegurar una navegación estable.
-
-# 4. Estilos por defecto muy simples
-El diseño inicial es minimalista porque la evaluación no solicita UI avanzada.
-- Solución: Se mantuvo un diseño limpio que cumpla el requisito sin añadir funcionalidad extra.
- 
+3. Ejecutar aplicación
+ionic serve
 
 
+La app quedará disponible en:
+👉 http://localhost:8100/
 
+🧠 Nuevas funcionalidades agregadas
+Funcionalidad	Descripción
+Crear objetivo	Formulario con título, descripción y fecha usando Ionic UI
+Fecha límite (IonDatetime)	Nuevo componente incorporado para seleccionar un día
+Visualización de objetivos (IonList)	Los objetivos creados se muestran en la pantalla Resumen
+Persistencia local	Se usa localStorage para guardar los objetivos
+Navegación completa	Home → Crear Objetivo → Resumen
+🧩 Componentes Ionic utilizados
+Agregados en Unidad 4:
 
+IonDatetime
 
+IonList
 
+IonItem
+
+IonInput
+
+Ya existentes:
+
+IonContent
+
+IonHeader
+
+IonToolbar
+
+IonTitle
+
+IonButton
+
+🛠 Rutas implementadas
+export const routes: Routes = [
+  { path: '', loadComponent: () => import('./pages/home/home.page').then(m => m.HomePage) },
+  { path: 'crear-objetivo', loadComponent: () => import('./pages/crear-objetivo/crear-objetivo.page').then(m => m.CrearObjetivoPage) },
+  { path: 'editar', loadComponent: () => import('./pages/editar/editar.page').then(m => m.EditarPage) },
+  { path: 'resumen', loadComponent: () => import('./pages/resumen/resumen.page').then(m => m.ResumenPage) },
+  { path: '**', redirectTo: '' }
+];
+
+🐞 Problemas enfrentados
+⚠ 1. Modal comprimido
+
+El contenido del modal se veía pequeño y sin espacio suficiente.
+Solución: Reemplazarlo por una página completa con navegación estándar.
+
+⚠ 2. Errores con ngModel
+
+Angular requería importar FormsModule en componentes standalone.
+Solución: Agregado en imports de CrearObjetivoPage.
+
+⚠ 3. Advertencias de directivas (*ngIf, NgIf)
+
+Faltaba importar CommonModule.
+Solución: Agregado en ResumenPage.
+
+⚠ 4. Estructura duplicada
+
+Había dos carpetas home/ generadas accidentalmente.
+Solución: Se reorganizó la estructura interna del proyecto.
+
+📊 Estado actual del proyecto
+Requisito Unidad 4 – Parte A	Estado
++2 componentes nuevos	✔ Completado
+50% funcionalidad	✔ Implementado
+Pantallas funcionando	✔
+Almacenamiento local	✔
+Navegación estable	✔
+Código ejecutable sin errores	✔
+📌 Próximos pasos (Unidad 5)
+
+Editar objetivos existentes
+
+Marcar objetivos como completados
+
+Agregar métricas o estadísticas semanales
+
+Mejorar diseño visual
+
+Posible integración con API real (si corresponde)
+
+📄 Licencia
+
+Este proyecto se desarrolla exclusivamente para fines académicos en el curso Taller de Dispositivos Móviles – UNIACC.
 
 
 

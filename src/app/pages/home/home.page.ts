@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 import {
   IonHeader,
   IonToolbar,
@@ -7,21 +8,32 @@ import {
   IonButton
 } from '@ionic/angular/standalone';
 
+import { RouterLink } from '@angular/router';
+
 @Component({
   selector: 'app-home',
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
   standalone: true,
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonButton]
+  imports: [
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonContent,
+    IonButton,
+    RouterLink
+  ]
 })
 export class HomePage {
 
+  constructor(private router: Router) {}
+
   irAEditar() {
-    window.location.href = '/editar';
+    this.router.navigate(['/editar']);
   }
 
   irAResumen() {
-    window.location.href = '/resumen';
+    this.router.navigate(['/resumen']);
   }
 
 }

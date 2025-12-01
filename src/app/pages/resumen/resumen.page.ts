@@ -1,9 +1,13 @@
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';   // <<< NECESARIO PARA *ngIf y *ngFor
 import {
-  IonContent,
   IonHeader,
-  IonTitle,
   IonToolbar,
+  IonTitle,
+  IonContent,
+  IonList,
+  IonItem,
+  IonLabel,
   IonButton
 } from '@ionic/angular/standalone';
 
@@ -12,12 +16,43 @@ import {
   standalone: true,
   templateUrl: './resumen.page.html',
   styleUrls: ['./resumen.page.scss'],
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, IonButton]
+  imports: [
+    CommonModule,        // <<< AGREGA ESTO
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonContent,
+    IonList,
+    IonItem,
+    IonLabel,
+    IonButton
+  ]
 })
 export class ResumenPage {
 
-  volver() {
-    window.location.href = '/';
+  objetivos: any[] = [];
+
+  constructor() {}
+
+  ionViewWillEnter() {
+    this.cargarObjetivos();
   }
 
+  cargarObjetivos() {
+    this.objetivos = JSON.parse(localStorage.getItem('objetivos') || '[]');
+  }
+
+  marcarCompletado(item: any) {
+    item.completado = true;
+    localStorage.setItem('objetivos', JSON.stringify(this.objetivos));
+  }
+
+  limpiarTodo() {
+    localStorage.removeItem('objetivos');
+    this.objetivos = [];
+  }
+
+  volver() {
+    window.history.back();
+  }
 }

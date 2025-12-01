@@ -18,6 +18,12 @@ export const routes: Routes = [
       import('./pages/resumen/resumen.page').then((m) => m.ResumenPage),
   },
   {
+  path: 'crear-objetivo',
+  loadComponent: () =>
+    import('./pages/crear-objetivo/crear-objetivo.page')
+      .then(m => m.CrearObjetivoPage),
+  },
+  {
     path: '**',
     redirectTo: '',
   },

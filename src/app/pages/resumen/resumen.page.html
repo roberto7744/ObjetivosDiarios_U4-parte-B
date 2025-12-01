@@ -6,10 +6,38 @@
 
 <ion-content class="ion-padding">
 
-  <p>Cáscara de la pantalla de resumen.</p>
+  <h2>Tus objetivos</h2>
+
+  <ion-list>
+
+    <ion-item *ngFor="let obj of objetivos">
+      <ion-label>
+        <h3>{{ obj.titulo }}</h3>
+        <p>{{ obj.descripcion }}</p>
+        <p *ngIf="obj.completado" style="color: green; font-weight: bold;">
+          ✔ Completado
+        </p>
+        <p *ngIf="!obj.completado" style="color: red;">
+          ⏳ Pendiente
+        </p>
+      </ion-label>
+
+      <ion-button
+        *ngIf="!obj.completado"
+        color="success"
+        (click)="marcarCompletado(obj)">
+        Marcar
+      </ion-button>
+    </ion-item>
+
+  </ion-list>
+
+  <ion-button expand="block" color="danger" (click)="limpiarTodo()">
+    Limpiar todos los objetivos
+  </ion-button>
 
   <ion-button expand="block" color="medium" (click)="volver()">
-    Volver al Inicio
+    Volver
   </ion-button>
 
 </ion-content>
