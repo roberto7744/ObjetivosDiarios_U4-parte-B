@@ -1,5 +1,8 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';   // <<< NECESARIO PARA *ngIf y *ngFor
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router, RouterModule } from '@angular/router';
+
 import {
   IonHeader,
   IonToolbar,
@@ -8,8 +11,11 @@ import {
   IonList,
   IonItem,
   IonLabel,
-  IonButton
+  IonButton,
+  IonCheckbox
 } from '@ionic/angular/standalone';
+
+import { AlertController } from '@ionic/angular';
 
 @Component({
   selector: 'app-resumen',
@@ -17,7 +23,9 @@ import {
   templateUrl: './resumen.page.html',
   styleUrls: ['./resumen.page.scss'],
   imports: [
-    CommonModule,        // <<< AGREGA ESTO
+    CommonModule,
+    FormsModule,
+    RouterModule,
     IonHeader,
     IonToolbar,
     IonTitle,
@@ -25,14 +33,18 @@ import {
     IonList,
     IonItem,
     IonLabel,
-    IonButton
+    IonButton,
+    IonCheckbox
   ]
 })
 export class ResumenPage {
 
   objetivos: any[] = [];
 
-  constructor() {}
+  constructor(
+    private alertController: AlertController,
+    private router: Router
+  ) {}
 
   ionViewWillEnter() {
     this.cargarObjetivos();
@@ -42,9 +54,29 @@ export class ResumenPage {
     this.objetivos = JSON.parse(localStorage.getItem('objetivos') || '[]');
   }
 
-  marcarCompletado(item: any) {
-    item.completado = true;
+  guardarCambios() {
     localStorage.setItem('objetivos', JSON.stringify(this.objetivos));
+  }
+
+  async confirmarEliminar(index: number) {
+    const alert = await this.alertController.create({
+      header: 'Eliminar objetivo',
+      message: '¿Estás seguro de eliminar este objetivo?',
+      buttons: [
+        { text: 'Cancelar', role: 'cancel' },
+        {
+          text: 'Eliminar',
+          handler: () => this.eliminar(index)
+        }
+      ]
+    });
+
+    await alert.present();
+  }
+
+  eliminar(index: number) {
+    this.objetivos.splice(index, 1);
+    this.guardarCambios();
   }
 
   limpiarTodo() {
@@ -53,6 +85,6 @@ export class ResumenPage {
   }
 
   volver() {
-    window.history.back();
+    this.router.navigate(['/']);
   }
 }

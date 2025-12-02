@@ -6,10 +6,27 @@
 
 <ion-content class="ion-padding">
 
-  <p>Cáscara de la pantalla de edición.</p>
+  <ion-item>
+    <ion-label position="floating">Título</ion-label>
+    <ion-input [(ngModel)]="titulo"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="floating">Descripción</ion-label>
+    <ion-input [(ngModel)]="descripcion"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="floating">Fecha</ion-label>
+    <ion-input type="date" [(ngModel)]="fecha"></ion-input>
+  </ion-item>
+
+  <ion-button expand="block" color="success" (click)="guardarCambios()">
+    Guardar cambios
+  </ion-button>
 
   <ion-button expand="block" color="medium" (click)="volver()">
-    Volver al Inicio
+    Volver
   </ion-button>
 
 </ion-content>

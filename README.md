@@ -1,162 +1,189 @@
-📱 Objetivos Diarios App – Unidad 4 (Parte A)
+📄 README – Objetivos Diarios (Unidad 4 – Parte A y B)
 
-Aplicación móvil desarrollada en Ionic + Angular (Standalone Components)
+Trabajo Unidad 4 – Parte A y B | Taller de Dispositivos Móviles
 Autor: Roberto Garrett
+Institución: Uniacc
+Año: 2025
 
-📘 Descripción
+📱 Descripción general del proyecto
 
-Objetivos Diarios es una aplicación móvil que permite crear, administrar y visualizar metas personales dentro de una semana.
-Este repositorio corresponde al desarrollo de la Unidad 4 – Parte A, donde se implementa la primera parte de la funcionalidad real:
+Este proyecto corresponde al desarrollo completo de la aplicación “Objetivos Diarios”, construido en el marco de la Unidad 4 del curso Taller de Dispositivos Móviles.
+En la Parte A se implementó la primera mitad del contenido, mientras que en la Parte B se finalizó la app y se generó el APK solicitado.
 
-Creación de objetivos con título, descripción y fecha.
+La aplicación permite:
 
-Almacenamiento local mediante localStorage.
+Crear objetivos diarios con título, descripción y fecha.
 
-Visualización de un resumen semanal.
+Editar objetivos ya creados.
 
-La versión anterior (Unidad 3) solo contenía la cáscara de navegación.
-Esta entrega agrega contenido, lógica y nuevos componentes del framework.
+Visualizar todos los objetivos guardados.
 
-🧩 Tecnologías utilizadas
+Marcar cada objetivo como completado.
+
+Eliminar objetivos de forma individual o limpiar toda la lista.
+
+El almacenamiento se realiza mediante LocalStorage, lo que permite mantener los datos sin necesidad de backend.
+
+🎯 Objetivos del trabajo
+Parte A
+
+Usar al menos dos componentes nuevos dentro de la aplicación.
+
+Completar la primera mitad del contenido funcional.
+
+Dejar una base sólida y navegable con Ionic + Angular.
+
+Parte B
+
+Terminar la aplicación utilizando componentes del framework.
+
+Completar el 50% restante de la funcionalidad.
+
+Implementar nuevas características interactivas.
+
+Generar y entregar el APK no firmado.
+
+Documentar el proceso, problemas y soluciones.
+
+🛠 Tecnologías utilizadas
 
 Ionic Framework 7+
 
-Angular 17 (Standalone Components)
+Angular Standalone Components
 
 TypeScript
 
 HTML / SCSS
 
-LocalStorage (persistencia simple)
+Capacitor
 
-Capacitor (generado automáticamente por Ionic)
+Android Studio (para generar el APK)
 
-📂 Estructura del proyecto
-src/
-└── app/
-     ├── app.routes.ts
-     └── pages/
-          ├── home/
-          │    ├── home.page.ts
-          │    ├── home.page.html
-          │    └── home.page.scss
-          ├── crear-objetivo/
-          │    ├── crear-objetivo.page.ts
-          │    ├── crear-objetivo.page.html
-          │    └── crear-objetivo.page.scss
-          ├── editar/
-          │    ├── editar.page.ts
-          │    └── editar.page.html
-          └── resumen/
-               ├── resumen.page.ts
-               ├── resumen.page.html
-               └── resumen.page.scss
+🧩 Componentes utilizados
 
-🚀 Instalación y ejecución
-1. Clonar repositorio
-git clone https://github.com/roberto7744/TU-REPO.git
-cd nombre-de-tu-proyecto
+A lo largo de la Unidad 4 se implementaron varios componentes de Ionic, entre ellos:
+
+✔️ Componentes usados en Parte A
+
+IonButton
+
+IonInput
+
+IonItem
+
+IonLabel
+
+✔️ Componentes agregados en Parte B (requisito)
+
+IonCheckbox → Para marcar objetivos como completados
+
+IonAlert → Para confirmar eliminación de objetivos
+
+Ambos cumplen el requisito de incorporar y utilizar correctamente dos componentes nuevos del framework.
+
+📂 Estructura principal de la aplicación
+src/app/
+│
+├── components/
+│   └── objetivo.modal.ts (modal anterior reemplazado por página Crear)
+│
+└── pages/
+    ├── home/
+    ├── crear-objetivo/
+    ├── editar/
+    └── resumen/
+
+📝 Funcionalidades implementadas
+✔️ Crear objetivo
+
+Formulario que registra título, descripción y fecha.
+
+✔️ Editar objetivo
+
+Carga los datos existentes y permite modificarlos.
+
+✔️ Resumen semanal
+
+Lista todos los objetivos almacenados.
+
+✔️ Marcar como completado
+
+Cada objetivo incluye un IonCheckbox o botón que actualiza su estado.
+
+✔️ Eliminar
+
+Eliminar individual con IonAlert
+
+Opción para “Limpiar todos”
+
+✔️ Navegación coherente
+
+Todos los botones “Volver” o “Cancelar” retornan a la pantalla inicial.
+
+🚀 Cómo instalar y ejecutar el proyecto
+1. Clonar el repositorio
+git clone https://github.com/roberto7744/Trabajo2RobertoGarrett.git
+cd Trabajo2RobertoGarrett
 
 2. Instalar dependencias
 npm install
 
-3. Ejecutar aplicación
+3. Ejecutar en modo desarrollo
 ionic serve
 
+🤖 Generación del APK (Parte B)
+1. Construir versión Android
+ionic build
 
-La app quedará disponible en:
-👉 http://localhost:8100/
+2. Generar Android en Capacitor
+npx cap add android
+npx cap copy
+npx cap open android
 
-🧠 Nuevas funcionalidades agregadas
-Funcionalidad	Descripción
-Crear objetivo	Formulario con título, descripción y fecha usando Ionic UI
-Fecha límite (IonDatetime)	Nuevo componente incorporado para seleccionar un día
-Visualización de objetivos (IonList)	Los objetivos creados se muestran en la pantalla Resumen
-Persistencia local	Se usa localStorage para guardar los objetivos
-Navegación completa	Home → Crear Objetivo → Resumen
-🧩 Componentes Ionic utilizados
-Agregados en Unidad 4:
+3. En Android Studio
 
-IonDatetime
+Ir a:
+Build → Build Bundle(s) / APK(s) → Build APK(s)
 
-IonList
+Esto generará el archivo:
 
-IonItem
-
-IonInput
-
-Ya existentes:
-
-IonContent
-
-IonHeader
-
-IonToolbar
-
-IonTitle
-
-IonButton
-
-🛠 Rutas implementadas
-export const routes: Routes = [
-  { path: '', loadComponent: () => import('./pages/home/home.page').then(m => m.HomePage) },
-  { path: 'crear-objetivo', loadComponent: () => import('./pages/crear-objetivo/crear-objetivo.page').then(m => m.CrearObjetivoPage) },
-  { path: 'editar', loadComponent: () => import('./pages/editar/editar.page').then(m => m.EditarPage) },
-  { path: 'resumen', loadComponent: () => import('./pages/resumen/resumen.page').then(m => m.ResumenPage) },
-  { path: '**', redirectTo: '' }
-];
-
-🐞 Problemas enfrentados
-⚠ 1. Modal comprimido
-
-El contenido del modal se veía pequeño y sin espacio suficiente.
-Solución: Reemplazarlo por una página completa con navegación estándar.
-
-⚠ 2. Errores con ngModel
-
-Angular requería importar FormsModule en componentes standalone.
-Solución: Agregado en imports de CrearObjetivoPage.
-
-⚠ 3. Advertencias de directivas (*ngIf, NgIf)
-
-Faltaba importar CommonModule.
-Solución: Agregado en ResumenPage.
-
-⚠ 4. Estructura duplicada
-
-Había dos carpetas home/ generadas accidentalmente.
-Solución: Se reorganizó la estructura interna del proyecto.
-
-📊 Estado actual del proyecto
-Requisito Unidad 4 – Parte A	Estado
-+2 componentes nuevos	✔ Completado
-50% funcionalidad	✔ Implementado
-Pantallas funcionando	✔
-Almacenamiento local	✔
-Navegación estable	✔
-Código ejecutable sin errores	✔
-📌 Próximos pasos (Unidad 5)
-
-Editar objetivos existentes
-
-Marcar objetivos como completados
-
-Agregar métricas o estadísticas semanales
-
-Mejorar diseño visual
-
-Posible integración con API real (si corresponde)
-
-📄 Licencia
-
-Este proyecto se desarrolla exclusivamente para fines académicos en el curso Taller de Dispositivos Móviles – UNIACC.
+android/app/build/outputs/apk/debug/app-debug.apk
 
 
+Este APK debe subirse dentro del repositorio, como parte de la entrega.
 
+🧪 Problemas enfrentados y cómo se solucionaron
+✔️ Problema 1: Importaciones faltantes en componentes standalone
 
+Al usar componentes Ionic y directivas como *ngIf, *ngFor y ngModel, aparecían errores.
+Solución: Se agregaron CommonModule, FormsModule y RouterModule en los imports de cada página.
 
+✔️ Problema 2: El botón “Volver” no regresaba al Home
 
+La app usaba window.history.back(), lo que causaba navegación ambigua.
+Solución: Se reemplazó por this.router.navigate(['/']) en todas las pantallas.
 
+✔️ Problema 3: Modal comprimido y poco usable en móviles
+
+La solución fue reemplazar el modal por una página completa (/crear-objetivo), mejorando usabilidad y legibilidad.
+
+✔️ Problema 4: ngModel no reconocido en ion-checkbox
+
+Se solucionó agregando FormsModule y IonCheckbox dentro de los imports.
+
+📦 Entrega y estructura final
+
+Código completo en GitHub
+
+README actualizado (este archivo)
+
+APK no firmado incluido en el repositorio
+
+Navegación funcional
+
+Dos componentes nuevos correctamente utilizados
+
+Sin errores al ejecutar
 
 
 

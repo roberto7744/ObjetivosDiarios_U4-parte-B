@@ -24,6 +24,16 @@ export const routes: Routes = [
       .then(m => m.CrearObjetivoPage),
   },
   {
+  path: 'editar/:id',
+  loadComponent: () =>
+    import('./pages/editar-objetivo/editar-objetivo.page').then(m => m.EditarObjetivoPage),
+  },
+  {
+  path: 'editar/:id',
+  loadComponent: () =>
+    import('./pages/editar/editar.page').then(m => m.EditarPage),
+  },
+  {
     path: '**',
     redirectTo: '',
   },

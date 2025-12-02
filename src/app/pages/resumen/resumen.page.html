@@ -10,32 +10,54 @@
 
   <ion-list>
 
-    <ion-item *ngFor="let obj of objetivos">
+    <ion-item *ngFor="let obj of objetivos; let i = index">
+
+      <!-- Checkbox para completado -->
+      <ion-checkbox
+        slot="start"
+        [(ngModel)]="obj.completado"
+        (ionChange)="guardarCambios()">
+      </ion-checkbox>
+
       <ion-label>
         <h3>{{ obj.titulo }}</h3>
         <p>{{ obj.descripcion }}</p>
+
+        <p *ngIf="obj.fecha" style="font-size: 13px; color: #666;">
+          📅 {{ obj.fecha }}
+        </p>
+
         <p *ngIf="obj.completado" style="color: green; font-weight: bold;">
           ✔ Completado
         </p>
+
         <p *ngIf="!obj.completado" style="color: red;">
           ⏳ Pendiente
         </p>
       </ion-label>
 
-      <ion-button
-        *ngIf="!obj.completado"
-        color="success"
-        (click)="marcarCompletado(obj)">
-        Marcar
+      <!-- Botón editar -->
+     <ion-button color="primary" size="small" [routerLink]="['/editar', i]">
+          Editar
       </ion-button>
+
+
+      <!-- Botón eliminar -->
+      <ion-button color="danger" size="small" (click)="confirmarEliminar(i)">
+        Eliminar
+      </ion-button>
+
     </ion-item>
 
   </ion-list>
 
+
+  <!-- Botón limpiar -->
   <ion-button expand="block" color="danger" (click)="limpiarTodo()">
     Limpiar todos los objetivos
   </ion-button>
 
+  <!-- Volver atrás -->
   <ion-button expand="block" color="medium" (click)="volver()">
     Volver
   </ion-button>
